@@ -15,6 +15,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.book_network.book.Book;
+import com.book_network.history.BookTransactionHistory;
 import com.book_network.role.Role;
 
 import jakarta.persistence.Column;
@@ -60,6 +61,9 @@ public class User implements UserDetails, Principal {
 
     @OneToMany(mappedBy = "owner")
     private List<Book> books;
+
+    @OneToMany(mappedBy = "user")
+    private List<BookTransactionHistory> histories;
 
 
     @CreatedDate

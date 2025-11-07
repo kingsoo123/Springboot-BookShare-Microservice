@@ -1,6 +1,7 @@
 package com.book_network.book;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
@@ -10,6 +11,8 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.book_network.common.BaseEntity;
 import com.book_network.user.User;
+import com.book_network.feedback.FeedBack;
+import com.book_network.history.BookTransactionHistory;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,6 +21,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,7 +51,11 @@ public class Book extends BaseEntity {
     @JoinColumn(name = "owner_id")
     private User owner;
 
-    private List<>
+    @OneToMany(mappedBy = "book")
+    private List<FeedBack> feedbacks;
+
+    @OneToMany(mappedBy = "book")
+    private List<BookTransactionHistory> history;
 
 
 }
