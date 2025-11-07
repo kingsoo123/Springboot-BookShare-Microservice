@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Account Activation</h1>
+        <p class="greeting" th:text="'Hello ' + ${username} + ','"></p>
+        <p>Thank you for signing up@ Please use the following activation code to activate your Account</p>
+        <div class="activation-code">
+            <span th:text=""${activation_code}></span>
+        </div>
+        <div class="activation-link">
+            <a th:href="${confirmationUrl}" target="_blank">Activate your account</a>
+        </div>
+    </div>
+    
+</body>
+</html>
